@@ -1,0 +1,6 @@
+{
+  "name": "Drone show",
+  "description": "Turn any photo into a night-time drone light show with city skyline, swirling globe, fireworks, and live synthesized firecracker sound.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #010207;
+    color: #f8fafc;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+}
+
+/* Luxury gold-accented glass surfaces */
+.glass-panel {
+  background: rgba(8, 10, 20, 0.72);
+  border: 1px solid rgba(232, 198, 138, 0.16);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+}
+
+.drone-bar {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px;
+  border-radius: 9999px;
+  background: rgba(9, 10, 20, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  max-width: calc(100vw - 24px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 30;
+}
+
+.drone-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.drone-bar.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(10px);
+}
+
+.bar-btn {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8fafc;
+  cursor: pointer;
+  transition: background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bar-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.bar-btn:active {
+  transform: scale(0.94);
+}
+
+.bar-btn.is-active {
+  background: rgba(232, 198, 138, 0.18);
+  border-color: rgba(232, 198, 138, 0.45);
+  color: #f5d8a2;
+}
+
+.bar-btn.is-recording {
+  background: rgba(225, 29, 72, 0.28);
+  border-color: rgba(251, 113, 133, 0.65);
+  color: #fda4af;
+}
+
+.bar-btn:focus-visible {
+  outline: 2px solid rgba(232, 198, 138, 0.8);
+  outline-offset: 2px;
+}
+
+.gold-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16);
+  outline: none;
+}
+
+.gold-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #e8c68a;
+  cursor: pointer;
+  border: 2px solid #090b16;
+}
+
+.gold-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #e8c68a;
+  cursor: pointer;
+  border: 2px solid #090b16;
+}
+
+.drop-overlay {
+  position: fixed;
+  inset: 16px;
+  border-radius: 24px;
+  border: 2px dashed rgba(232, 198, 138, 0.65);
+  background: rgba(6, 8, 18, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.credit-fade {
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
